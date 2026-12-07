@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LongTail Sentinel · 链上护栏 AI Agent</title>
+<style>
+  :root{
+    --bg:#080d1a; --panel:rgba(18,27,48,.72); --line:rgba(120,160,220,.16);
+    --mint:#36d9c4; --blue:#5b8cff; --red:#ff6b6b; --amber:#ffc26b;
+    --text:#e6edf7; --muted:#8ba0bf;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 12% -10%,rgba(54,217,196,.12),transparent 60%),radial-gradient(700px 500px at 90% 0%,rgba(91,140,255,.14),transparent 60%);pointer-events:none}
+  .wrap{position:relative;max-width:1440px;margin:0 auto;padding:28px 30px 60px}
+  header{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,rgba(54,217,196,.22),rgba(91,140,255,.22));border:1px solid rgba(54,217,196,.4);display:grid;place-items:center;font-size:22px}
+  h1{font-size:20px;font-weight:650;letter-spacing:.2px}
+  .sub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted)}
+  .badge.live{color:var(--mint);border-color:rgba(54,217,196,.35);background:rgba(54,217,196,.07)}
+  .hero{margin:26px 0 22px}
+  .hero h2{font-size:30px;font-weight:680;line-height:1.32;letter-spacing:-.3px}
+  .hero h2 em{font-style:normal;color:var(--mint)}
+  .hero p{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.7;max-width:760px}
+  .grid{display:grid;grid-template-columns:1.05fr 1.25fr .95fr;gap:18px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(14px)}
+  .ptitle{font-size:12px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .ptitle span{color:var(--blue);font-size:11px;letter-spacing:0;text-transform:none}
+  .coin{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 10px;border-radius:10px;border:1px solid transparent;transition:.25s}
+  .coin:hover{background:rgba(255,255,255,.03)}
+  .coin.picked{border-color:rgba(54,217,196,.42);background:rgba(54,217,196,.07)}
+  .cname{font-size:13px;font-weight:600}.crank{font-size:11px;color:var(--muted);margin-top:2px}
+  .cprice{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+  .chg{font-size:11px;text-align:right;width:54px;font-variant-numeric:tabular-nums}
+  .up{color:#ff6b6b}.down{color:#36d9c4}
+  .flow{display:flex;flex-direction:column;gap:10px}
+  .step{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);opacity:.45;transform:translateY(4px);transition:.35s}
+  .step.on{opacity:1;transform:none;border-color:rgba(91,140,255,.36);background:rgba(91,140,255,.07)}
+  .step.ok .num{background:rgba(54,217,196,.18);color:var(--mint);border-color:rgba(54,217,196,.5)}
+  .step.bad .num{background:rgba(255,107,107,.18);color:var(--red);border-color:rgba(255,107,107,.5)}
+  .num{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted)}
+  .st{font-size:13px;font-weight:600}.sd{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);font-size:11px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
+  .sl{font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+  .sv{font-size:19px;font-weight:650;margin-top:5px;font-variant-numeric:tabular-nums}
+  .bar{height:5px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:18%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:4px}
+  .rule{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12px}
+  .rule:last-child{border-bottom:0}
+  .rule b{font-weight:500;color:var(--muted)}
+  .tag{font-size:10px;padding:3px 8px;border-radius:999px;color:var(--mint);border:1px solid rgba(54,217,196,.3);background:rgba(54,217,196,.06)}
+  .hash{font-family:ui-monospace,monospace;font-size:10px;color:var(--muted);word-break:break-all;line-height:1.6;margin-top:12px;padding:10px;border-radius:9px;background:rgba(0,0,0,.22)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+  button{font:inherit;font-size:12.5px;color:var(--text);padding:11px 17px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;transition:.2s}
+  button:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
+  button.primary{background:linear-gradient(120deg,rgba(54,217,196,.9),rgba(91,140,255,.9));border:0;color:#06101b;font-weight:700}
+  button.hostile{border-color:rgba(255,107,107,.3);color:#ffb3b3}
+  .verdict{margin-top:18px;border:1px solid rgba(54,217,196,.3);background:rgba(54,217,196,.06);border-radius:13px;padding:15px 18px;font-size:13px;line-height:1.65}
+  .verdict.rej{border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.06)}
+  .verdict b{color:var(--mint)}.verdict.rej b{color:var(--red)}
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}
+  @media(max-width:1050px){.grid{grid-template-columns:1fr}.hero h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark">🛡</div>
+      <div><h1>LongTail Sentinel</h1><div class="sub">COINGECKO API × SOLANA · AI AGENT GOVERNANCE</div></div>
+    </div>
+    <div class="badges">
+      <span class="badge live">● devnet</span>
+      <span class="badge">Agent role: propose only</span>
+      <span class="badge">Vault: program PDA</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h2>AI agent 会研究、会监控、会提议 —— <em>但碰不到你的钱。</em></h2>
+    <p>市场眼睛来自 CoinGecko 实时数据；资金闸门是链上确定性 governor。每一笔提议都要过白名单、日预算、冷却期和价格新鲜度检查，批准与拒绝都写进链上哈希链。</p>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="ptitle">长尾市场 <span id="src">SAMPLE SNAPSHOT</span></div>
+      <div id="coins"></div>
+    </section>
+
+    <section class="panel">
+      <div class="ptitle">Agent 决策轨迹 <span id="counter">0 / 5 steps</span></div>
+      <div class="flow" id="flow">
+        <div class="step" data-i="0"><div class="num">1</div><div><div class="st">读取 CoinGecko 长尾行情</div><div class="sd">筛选市值排名 101–300、24h 波动 &lt;9%、有真实成交量的资产</div></div></div>
+        <div class="step" data-i="1"><div class="num">2</div><div><div class="st">生成提议 <span class="code">Propose</span></div><div class="sd">附上币种 ID、价格快照（USD×10⁶）、时间戳与金额，用 agent key 签名</div></div></div>
+        <div class="step" data-i="2"><div class="num">3</div><div><div class="st">链上 governor 独立裁决</div><div class="sd">白名单 · 日预算 · 冷却期 · 价格新鲜度 —— 全部确定性代码，无 LLM 参与</div></div></div>
+        <div class="step" data-i="3"><div class="num">4</div><div><div class="st">裁决写入哈希链</div><div class="sd">批准或拒绝都上链，前一笔哈希参与摘要，审计可验证未被篡改</div></div></div>
+        <div class="step" data-i="4"><div class="num">5</div><div><div class="st">仅批准项可执行 <span class="code">Execute</span></div><div class="sd">资金从 vault PDA 划出；agent 自始至终没有提款权限</div></div></div>
+      </div>
+      <div class="verdict" id="verdict"><b>待命。</b> 点击下方按钮，看 agent 提议如何被链上裁决。</div>
+    </section>
+
+    <section class="panel">
+      <div class="ptitle">Governor 状态</div>
+      <div class="stats">
+        <div class="stat"><div class="sl">今日已用</div><div class="sv">0.005 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i></i></div></div>
+        <div class="stat"><div class="sl">日预算上限</div><div class="sv">0.02 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i style="width:100%"></i></div></div>
+      </div>
+      <div class="rule"><b>注册 agent 签名</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>币种白名单（长尾）</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>价格快照 ≤ 300s</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>执行冷却期 5 slots</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>资金保管</b><span class="tag">PROGRAM PDA</span></div>
+      <div class="hash" id="hash">chain_head · 0000000000000000000000000000000000000000000000000000000000000000</div>
+    </section>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="run">▶ 运行一次 agent</button>
+    <button class="hostile" data-h="stale">篡改价格时间戳</button>
+    <button class="hostile" data-h="limit">打爆日预算</button>
+    <button class="hostile" data-h="signer">换一个签名者</button>
+    <button id="reset">↺ 重置</button>
+  </div>
+
+  <footer>
+    演示数据说明：离线模式使用 CoinGecko 市场数据的样例快照，联网时 agent 会调用 CoinGecko <span class="code">/coins/markets</span> 实时接口。<br>
+    Chain rules are deterministic and live on Solana. CoinGecko is a decision input, never a trust anchor for fund movement. · Long Tail Hackathon 2026 · AI Agents track
+  </footer>
+</div>
+
+<script>
+const COINS=[
+ {id:"jupiter-exchange-solana",s:"JUP",r:103,p:0.83,c:4.2,v:96},
+ {id:"raydium",s:"RAY",r:118,p:3.71,c:1.9,v:78},
+ {id:"render-token",s:"RNDR",r:126,p:4.12,c:-2.3,v:88},
+ {id:"pyth-network",s:"PYTH",r:142,p:0.31,c:0.6,v:61},
+ {id:"jito-governance-token",s:"JITO",r:159,p:2.24,c:2.8,v:44},
+ {id:"starknet",s:"STRK",r:173,p:0.29,c:-3.1,v:39},
+ {id:"immutable-x",s:"IMX",r:188,p:1.16,c:0.9,v:52},
+ {id:"dogwifcoin",s:"WIF",r:201,p:1.43,c:5.6,v:71},
+ {id:"worldcoin-wld",s:"WLD",r:216,p:1.82,c:-1.1,v:47},
+ {id:"bonk",s:"BONK",r:267,p:0.0000214,c:3.4,v:58}
+];
+const picked=COINS[3];
+const el=document.getElementById('coins');
+COINS.forEach(c=>{
+  const d=document.createElement('div');
+  d.className='coin'+(c===picked?' picked':'');
+  d.innerHTML=`<div><div class="cname">${c.s}</div><div class="crank">rank #${c.r} · vol $${c.v}M</div></div>
+    <div class="cprice">$${c.p}</div><div class="chg ${c.c>0?'up':'down'}">${c.c>0?'+':''}${c.c}%</div>`;
+  el.appendChild(d);
+});
+const steps=[...document.querySelectorAll('.step')];
+const verdict=document.getElementById('verdict');
+const hashEl=document.getElementById('hash');
+const counter=document.getElementById('counter');
+let timers=[];
+function reset(){
+  timers.forEach(clearTimeout);timers=[];
+  steps.forEach(s=>s.className='step');
+  verdict.className='verdict';
+  verdict.innerHTML='<b>待命。</b> 点击下方按钮，看 agent 提议如何被链上裁决。';
+  hashEl.textContent='chain_head · 0000000000000000000000000000000000000000000000000000000000000000';
+  counter.textContent='0 / 5 steps';
+}
+function play(kind){
+  reset();
+  const bad={stale:'价格快照过期 15 分钟 → 链上拒签',limit:'日预算已耗尽 → 链上拒签',signer:'陌生私钥签名 → 链上拒签'}[kind];
+  const failAt=kind==='signer'?2:(kind==='limit'?2:2);
+  steps.forEach((s,i)=>{
+    timers.push(setTimeout(()=>{
+      s.classList.add('on');
+      if(i===2){
+        if(kind){s.classList.add('bad');}
+        else s.classList.add('ok');
+      }
+      if(i===4&&!kind)s.classList.add('ok');
+      counter.textContent=(i+1)+' / 5 steps';
+      if(i===2){
+        const h='a3f1c9d8e2b7046f'+'5c81d0aa93e7b24f'+'1de608cb47a9f350'+'62be11d0c938ae47';
+        hashEl.textContent='chain_head · '+h;
+        if(kind){
+          verdict.className='verdict rej';
+          verdict.innerHTML=`<b>${bad}。</b> Agent 依然提出了请求，但 governor 是独立代码：它不听 agent 的解释，只看规则。拒绝记录同样进入哈希链。`;
+        }else{
+          verdict.innerHTML=`<b>批准。</b> ${picked.s} 排名 #${picked.r}，价格 $${picked.p}，24h ${picked.c>0?'+':''}${picked.c}%。0.005 SOL 从 vault PDA 划出，agent 全程没有提款权限。`;
+        }
+      }
+    },260*i+300));
+  });
+}
+document.getElementById('run').onclick=()=>play(null);
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>play(b.dataset.h));
+document.getElementById('reset').onclick=reset;
+</script>
+</body>
+</html>

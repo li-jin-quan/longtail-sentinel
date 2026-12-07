@@ -1,0 +1,17 @@
+{
+  "name": "longtail-sentinel-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CoinGecko-driven AI agent with an on-chain Solana governor",
+  "scripts": {
+    "demo": "node sentinel.mjs demo",
+    "status": "node sentinel.mjs status",
+    "init": "node sentinel.mjs init",
+    "propose": "node sentinel.mjs propose",
+    "execute": "node sentinel.mjs execute"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^3.2.1"
+  }
+}

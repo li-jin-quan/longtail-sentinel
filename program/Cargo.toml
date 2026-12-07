@@ -1,0 +1,18 @@
+[package]
+name = "sentinel-governor"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+solana-program = "2.3"
+borsh = { version = "1.5", features = ["derive"] }
+sha2 = "0.10"
+
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"

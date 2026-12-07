@@ -1,0 +1,17 @@
+# build artifacts
+target/
+node_modules/
+.validator-ledger/
+*.so
+
+# secrets — NEVER commit
+agent/*.json
+!agent/package.json
+.env
+*.keypair
+*.pem
+
+# logs and local state
+*.log
+.DS_Store
+_record_video.py
