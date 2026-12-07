@@ -6,133 +6,158 @@
 <title>LongTail Sentinel · On-chain guardrails for AI agents</title>
 <style>
   :root{
-    --bg:#080d1a; --panel:rgba(18,27,48,.72); --line:rgba(120,160,220,.16);
-    --mint:#36d9c4; --blue:#5b8cff; --red:#ff6b6b; --amber:#ffc26b;
-    --text:#e6edf7; --muted:#8ba0bf;
+    --bg:#f7f8fa; --card:#ffffff; --line:#e5e7eb; --line-soft:#eef0f3;
+    --ink:#111827; --muted:#6b7280; --faint:#9ca3af;
+    --purple:#6366f1; --purple-soft:#eef2ff;
+    --green:#16a34a; --green-soft:#f0fdf4;
+    --red:#dc2626; --red-soft:#fef2f2;
+    --amber:#d97706;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 500px at 12% -10%,rgba(54,217,196,.12),transparent 60%),radial-gradient(700px 500px at 90% 0%,rgba(91,140,255,.14),transparent 60%);pointer-events:none}
-  .wrap{position:relative;max-width:1440px;margin:0 auto;padding:28px 30px 60px}
-  header{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line)}
-  .brand{display:flex;align-items:center;gap:14px}
-  .mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,rgba(54,217,196,.22),rgba(91,140,255,.22));border:1px solid rgba(54,217,196,.4);display:grid;place-items:center;font-size:22px}
-  h1{font-size:20px;font-weight:650;letter-spacing:.2px}
-  .sub{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
-  .badges{display:flex;gap:8px;flex-wrap:wrap}
-  .badge{font-size:11px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted)}
-  .badge.live{color:var(--mint);border-color:rgba(54,217,196,.35);background:rgba(54,217,196,.07)}
-  .hero{margin:26px 0 22px}
-  .hero h2{font-size:30px;font-weight:680;line-height:1.32;letter-spacing:-.3px}
-  .hero h2 em{font-style:normal;color:var(--mint)}
-  .hero p{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.7;max-width:760px}
-  .grid{display:grid;grid-template-columns:1.05fr 1.25fr .95fr;gap:18px;align-items:start}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(14px)}
-  .ptitle{font-size:12px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .ptitle span{color:var(--blue);font-size:11px;letter-spacing:0;text-transform:none}
-  .coin{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 10px;border-radius:10px;border:1px solid transparent;transition:.25s}
-  .coin:hover{background:rgba(255,255,255,.03)}
-  .coin.picked{border-color:rgba(54,217,196,.42);background:rgba(54,217,196,.07)}
-  .cname{font-size:13px;font-weight:600}.crank{font-size:11px;color:var(--muted);margin-top:2px}
-  .cprice{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
-  .chg{font-size:11px;text-align:right;width:54px;font-variant-numeric:tabular-nums}
-  .up{color:#ff6b6b}.down{color:#36d9c4}
-  .flow{display:flex;flex-direction:column;gap:10px}
-  .step{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.02);opacity:.45;transform:translateY(4px);transition:.35s}
-  .step.on{opacity:1;transform:none;border-color:rgba(91,140,255,.36);background:rgba(91,140,255,.07)}
-  .step.ok .num{background:rgba(54,217,196,.18);color:var(--mint);border-color:rgba(54,217,196,.5)}
-  .step.bad .num{background:rgba(255,107,107,.18);color:var(--red);border-color:rgba(255,107,107,.5)}
-  .num{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted)}
-  .st{font-size:13px;font-weight:600}.sd{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
-  .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);font-size:11px}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-  .stat{border:1px solid var(--line);border-radius:11px;padding:12px}
-  .sl{font-size:10.5px;color:var(--muted);letter-spacing:.4px}
-  .sv{font-size:19px;font-weight:650;margin-top:5px;font-variant-numeric:tabular-nums}
-  .bar{height:5px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
-  .bar i{display:block;height:100%;width:18%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:4px}
-  .rule{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12px}
-  .rule:last-child{border-bottom:0}
+  body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:14px;min-height:100vh}
+  .topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 28px;position:sticky;top:0;z-index:10}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.2px}
+  .logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#8b5cf6);display:grid;place-items:center;color:#fff;font-size:15px}
+  .nav{display:flex;gap:24px;margin-left:34px;font-size:13px;color:var(--muted)}
+  .nav a{color:inherit;text-decoration:none;padding:20px 0;border-bottom:2px solid transparent}
+  .nav a.active{color:var(--ink);border-bottom-color:var(--purple);font-weight:600}
+  .topright{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .pill{font-size:11px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+  .pill.status{border-color:#bbf7d0;background:var(--green-soft);color:var(--green)}
+  .pill.status .dot{background:var(--green)}
+  .avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:grid;place-items:center;font-size:11px;color:#fff;font-weight:700}
+  .wrap{max-width:1240px;margin:0 auto;padding:26px 28px 60px}
+  .titlebar{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .titlebar .mark{width:40px;height:40px;border-radius:10px;background:#d9f99d;display:grid;place-items:center;font-size:19px}
+  .titlebar h1{font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .titlebar .by{font-size:12px;color:var(--muted);margin-top:2px}
+  .titlebar .by b{color:var(--ink);font-weight:600}
+  .meta{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px}
+  .hero h2{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:-.4px}
+  .hero h2 em{font-style:normal;color:var(--purple)}
+  .hero p{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.7;max-width:820px}
+  .grid{display:grid;grid-template-columns:1fr 1.15fr .95fr;gap:16px;align-items:start}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .ptitle{font-size:11px;color:var(--muted);letter-spacing:.9px;text-transform:uppercase;font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .ptitle span{color:var(--purple);font-size:10px;letter-spacing:0;text-transform:none;background:var(--purple-soft);padding:4px 8px;border-radius:6px}
+  .coin{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:10px;border-radius:8px;border:1px solid transparent}
+  .coin:hover{background:var(--bg)}
+  .coin.picked{border-color:#c7d2fe;background:var(--purple-soft)}
+  .cname{font-size:13px;font-weight:600}.crank{font-size:11px;color:var(--faint);margin-top:2px}
+  .cprice{font-size:13px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+  .chg{font-size:11px;text-align:right;width:52px;font-variant-numeric:tabular-nums}
+  .up{color:var(--red)}.down{color:var(--green)}
+  .flow{display:flex;flex-direction:column;gap:8px}
+  .step{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px;border-radius:9px;border:1px solid var(--line-soft);background:#fcfcfd;opacity:.5;transition:.3s}
+  .step.on{opacity:1;border-color:#c7d2fe;background:var(--purple-soft)}
+  .step.ok .num{background:var(--green-soft);color:var(--green);border-color:#bbf7d0}
+  .step.bad .num{background:var(--red-soft);color:var(--red);border-color:#fecaca}
+  .num{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted);background:#fff}
+  .st{font-size:12.5px;font-weight:600}.sd{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--purple);font-size:10.5px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+  .stat{border:1px solid var(--line-soft);border-radius:9px;padding:11px;background:#fcfcfd}
+  .sl{font-size:10px;color:var(--muted);letter-spacing:.3px}
+  .sv{font-size:18px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .bar{height:4px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:18%;background:linear-gradient(90deg,#6366f1,#8b5cf6);border-radius:4px}
+  .rule{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line-soft);font-size:11.5px}
+  .rule:last-of-type{border-bottom:0}
   .rule b{font-weight:500;color:var(--muted)}
-  .tag{font-size:10px;padding:3px 8px;border-radius:999px;color:var(--mint);border:1px solid rgba(54,217,196,.3);background:rgba(54,217,196,.06)}
-  .hash{font-family:ui-monospace,monospace;font-size:10px;color:var(--muted);word-break:break-all;line-height:1.6;margin-top:12px;padding:10px;border-radius:9px;background:rgba(0,0,0,.22)}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
-  button{font:inherit;font-size:12.5px;color:var(--text);padding:11px 17px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;transition:.2s}
-  button:hover{background:rgba(255,255,255,.09);transform:translateY(-1px)}
-  button.primary{background:linear-gradient(120deg,rgba(54,217,196,.9),rgba(91,140,255,.9));border:0;color:#06101b;font-weight:700}
-  button.hostile{border-color:rgba(255,107,107,.3);color:#ffb3b3}
-  .verdict{margin-top:18px;border:1px solid rgba(54,217,196,.3);background:rgba(54,217,196,.06);border-radius:13px;padding:15px 18px;font-size:13px;line-height:1.65}
-  .verdict.rej{border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.06)}
-  .verdict b{color:var(--mint)}.verdict.rej b{color:var(--red)}
-  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8}
-  @media(max-width:1050px){.grid{grid-template-columns:1fr}.hero h2{font-size:24px}}
+  .tag{font-size:9.5px;padding:3px 7px;border-radius:5px;color:var(--green);border:1px solid #bbf7d0;background:var(--green-soft);font-weight:600}
+  .hash{font-family:ui-monospace,monospace;font-size:9.5px;color:var(--faint);word-break:break-all;line-height:1.6;margin-top:10px;padding:9px;border-radius:8px;background:var(--bg);border:1px solid var(--line-soft)}
+  .actions{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 16px}
+  button{font:inherit;font-size:12px;color:var(--ink);padding:10px 15px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:.18s;font-weight:500}
+  button:hover{background:var(--bg);border-color:#d1d5db}
+  button.primary{background:var(--purple);border-color:var(--purple);color:#fff;font-weight:600}
+  button.primary:hover{background:#4f46e5}
+  button.hostile{color:var(--red);border-color:#fecaca}
+  button.hostile:hover{background:var(--red-soft)}
+  .verdict{margin-top:16px;border:1px solid #bbf7d0;background:var(--green-soft);border-radius:10px;padding:13px 15px;font-size:12.5px;line-height:1.65;color:#166534}
+  .verdict.rej{border-color:#fecaca;background:var(--red-soft);color:#991b1b}
+  .verdict b{color:var(--green)}.verdict.rej b{color:var(--red)}
+  footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:10.5px;color:var(--faint);line-height:1.8}
+  @media(max-width:1050px){.grid{grid-template-columns:1fr}.hero h2{font-size:21px}.nav{display:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <div class="mark">🛡</div>
-      <div><h1>LongTail Sentinel</h1><div class="sub">COINGECKO API × SOLANA · AI AGENT GOVERNANCE</div></div>
+  <div class="topbar">
+    <div class="brand"><div class="logo">🛡</div><span>LongTail Sentinel</span></div>
+    <nav class="nav">
+      <a href="#" class="active">Simulator</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/li-jin-quan/longtail-sentinel" target="_blank">GitHub</a>
+    </nav>
+    <div class="topright">
+      <span class="pill status"><span class="dot"></span>SUBMISSIONS OPEN</span>
+      <span class="pill"><span class="dot"></span>simulation</span>
+      <span class="avatar">JQ</span>
     </div>
-    <div class="badges">
-      <span class="badge">● simulation</span>
-      <span class="badge">Agent role: propose only</span>
-      <span class="badge">Vault: program PDA</span>
+  </div>
+
+  <div class="wrap">
+    <div class="titlebar">
+      <div class="mark">🪙</div>
+      <div>
+        <h1>Long Tail: AI Agents with CoinGecko Data</h1>
+        <div class="by">by <b>Jinquan Li</b> · Long Tail Hackathon 2026</div>
+      </div>
+      <div class="meta"><span>🌐 Global</span><span>·</span><span>AI Agents track</span></div>
     </div>
-  </header>
 
-  <div class="hero">
-    <h2>An AI agent that researches, monitors and proposes — <em>but never touches your money.</em></h2>
-    <p>CoinGecko real-time data is the agent's eyes. A deterministic on-chain governor is the vault gate. Every proposal must pass a signer check, daily budget, cooldown and price-freshness rule. Approvals and rejections are both written to an on-chain hash chain.</p>
+    <div class="hero">
+      <h2>An AI agent that researches, monitors and proposes — <em>but never touches your money.</em></h2>
+      <p>CoinGecko real-time data is the agent's eyes. A deterministic on-chain governor is the vault gate. Every proposal must pass a signer check, daily budget, cooldown and price-freshness rule. Approvals and rejections are both written to an on-chain hash chain.</p>
+    </div>
+
+    <div class="grid" id="how">
+      <section class="panel">
+        <div class="ptitle">Long-tail market <span id="src">SAMPLE SNAPSHOT</span></div>
+        <div id="coins"></div>
+      </section>
+
+      <section class="panel">
+        <div class="ptitle">Agent decision trail <span id="counter">0 / 5 steps</span></div>
+        <div class="flow" id="flow">
+          <div class="step" data-i="0"><div class="num">1</div><div><div class="st">Read CoinGecko long-tail market data</div><div class="sd">Filter assets ranked 101–300 by market cap, 24h move &lt;9%, with real trading volume</div></div></div>
+          <div class="step" data-i="1"><div class="num">2</div><div><div class="st">Create a <span class="code">Propose</span> request</div><div class="sd">Attach coin id, price snapshot (USD x 1e6), timestamp and amount, signed by the agent key</div></div></div>
+          <div class="step" data-i="2"><div class="num">3</div><div><div class="st">On-chain governor decides independently</div><div class="sd">Signer · daily budget · cooldown · price freshness — all deterministic code, no LLM in the loop</div></div></div>
+          <div class="step" data-i="3"><div class="num">4</div><div><div class="st">Verdict written to a hash chain</div><div class="sd">Approvals and rejections both go on-chain; the previous hash is included so tampering is verifiable</div></div></div>
+          <div class="step" data-i="4"><div class="num">5</div><div><div class="st">Only approved proposals can <span class="code">Execute</span></div><div class="sd">Funds move from the vault PDA. The agent has no withdrawal power at any point</div></div></div>
+        </div>
+        <div class="verdict" id="verdict"><b>Standing by.</b> Click a button below to see an agent proposal get judged on-chain.</div>
+      </section>
+
+      <section class="panel">
+        <div class="ptitle">Governor state</div>
+        <div class="stats">
+          <div class="stat"><div class="sl">Spent today</div><div class="sv">0.005 <small style="font-size:10px;color:var(--muted)">SOL</small></div><div class="bar"><i></i></div></div>
+          <div class="stat"><div class="sl">Daily budget</div><div class="sv">0.02 <small style="font-size:10px;color:var(--muted)">SOL</small></div><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+        <div class="rule"><b>Registered agent signer</b><span class="tag">ENFORCED</span></div>
+        <div class="rule"><b>Long-tail coin allowlist</b><span class="tag">ENFORCED</span></div>
+        <div class="rule"><b>Price snapshot age ≤ 300s</b><span class="tag">ENFORCED</span></div>
+        <div class="rule"><b>Execution cooldown 5 slots</b><span class="tag">ENFORCED</span></div>
+        <div class="rule"><b>Fund custody</b><span class="tag">PROGRAM PDA</span></div>
+        <div class="hash" id="hash">chain_head · 0000000000000000000000000000000000000000000000000000000000000000</div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="run">▶ Run the agent</button>
+      <button class="hostile" data-h="stale">Tamper with price timestamp</button>
+      <button class="hostile" data-h="limit">Blow the daily budget</button>
+      <button class="hostile" data-h="signer">Use an unknown signer</button>
+      <button id="reset">↺ Reset</button>
+    </div>
+
+    <footer>
+      Demo data note: offline mode uses a labelled sample snapshot of CoinGecko market data. In live mode the agent calls the CoinGecko <span class="code">/coins/markets</span> REST endpoint.<br>
+      Chain rules are deterministic and live on Solana. CoinGecko is a decision input, never a trust anchor for fund movement. · Market data by CoinGecko · Long Tail Hackathon 2026 · AI Agents track · Simulation only: the on-chain program is compiled and unit-tested, not deployed to devnet.
+    </footer>
   </div>
-
-  <div class="grid">
-    <section class="panel">
-      <div class="ptitle">Long-tail market <span id="src">SAMPLE SNAPSHOT</span></div>
-      <div id="coins"></div>
-    </section>
-
-    <section class="panel">
-      <div class="ptitle">Agent decision trail <span id="counter">0 / 5 steps</span></div>
-      <div class="flow" id="flow">
-        <div class="step" data-i="0"><div class="num">1</div><div><div class="st">Read CoinGecko long-tail market data</div><div class="sd">Filter assets ranked 101–300 by market cap, 24h move &lt;9%, with real trading volume</div></div></div>
-        <div class="step" data-i="1"><div class="num">2</div><div><div class="st">Create a <span class="code">Propose</span> request</div><div class="sd">Attach coin id, price snapshot (USD x 1e6), timestamp and amount, signed by the agent key</div></div></div>
-        <div class="step" data-i="2"><div class="num">3</div><div><div class="st">On-chain governor decides independently</div><div class="sd">Signer · daily budget · cooldown · price freshness — all deterministic code, no LLM in the loop</div></div></div>
-        <div class="step" data-i="3"><div class="num">4</div><div><div class="st">Verdict written to a hash chain</div><div class="sd">Approvals and rejections both go on-chain; the previous hash is included so tampering is verifiable</div></div></div>
-        <div class="step" data-i="4"><div class="num">5</div><div><div class="st">Only approved proposals can <span class="code">Execute</span></div><div class="sd">Funds move from the vault PDA. The agent has no withdrawal power at any point</div></div></div>
-      </div>
-      <div class="verdict" id="verdict"><b>Standing by.</b> Click a button below to see an agent proposal get judged on-chain.</div>
-    </section>
-
-    <section class="panel">
-      <div class="ptitle">Governor state</div>
-      <div class="stats">
-        <div class="stat"><div class="sl">Spent today</div><div class="sv">0.005 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i></i></div></div>
-        <div class="stat"><div class="sl">Daily budget</div><div class="sv">0.02 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i style="width:100%"></i></div></div>
-      </div>
-      <div class="rule"><b>Registered agent signer</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>Long-tail coin allowlist</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>Price snapshot age ≤ 300s</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>Execution cooldown 5 slots</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>Fund custody</b><span class="tag">PROGRAM PDA</span></div>
-      <div class="hash" id="hash">chain_head · 0000000000000000000000000000000000000000000000000000000000000000</div>
-    </section>
-  </div>
-
-  <div class="actions">
-    <button class="primary" id="run">▶ Run the agent</button>
-    <button class="hostile" data-h="stale">Tamper with price timestamp</button>
-    <button class="hostile" data-h="limit">Blow the daily budget</button>
-    <button class="hostile" data-h="signer">Use an unknown signer</button>
-    <button id="reset">↺ Reset</button>
-  </div>
-
-  <footer>
-    Demo data note: offline mode uses a labelled sample snapshot of CoinGecko market data. In live mode the agent calls the CoinGecko <span class="code">/coins/markets</span> REST endpoint.<br>
-    Chain rules are deterministic and live on Solana. CoinGecko is a decision input, never a trust anchor for fund movement. · Market data by CoinGecko · Long Tail Hackathon 2026 · AI Agents track · Simulation only: the on-chain program is compiled and unit-tested, not deployed to devnet.
-  </footer>
-</div>
 
 <script>
 const COINS=[
@@ -175,10 +200,7 @@ function play(kind){
   steps.forEach((s,i)=>{
     timers.push(setTimeout(()=>{
       s.classList.add('on');
-      if(i===2){
-        if(kind){s.classList.add('bad');}
-        else s.classList.add('ok');
-      }
+      if(i===2){ if(kind){s.classList.add('bad');} else s.classList.add('ok'); }
       if(i===4&&!kind)s.classList.add('ok');
       counter.textContent=(i+1)+' / 5 steps';
       if(i===2){
