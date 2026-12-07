@@ -1,6 +1,6 @@
 # LongTail Sentinel
 
-**AI agent 会研究、会监控、会提议 —— 但碰不到你的钱。**
+**An AI agent that researches, monitors and proposes — but never touches your money.**
 
 A Solana-based governance layer for AI trading agents, powered by CoinGecko market data. Built for the **Long Tail: a CoinGecko API Hackathon on Solana** (AI Agents track), December 2026.
 

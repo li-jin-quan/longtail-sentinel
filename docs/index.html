@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LongTail Sentinel · 链上护栏 AI Agent</title>
+<title>LongTail Sentinel · On-chain guardrails for AI agents</title>
 <style>
   :root{
     --bg:#080d1a; --panel:rgba(18,27,48,.72); --line:rgba(120,160,220,.16);
@@ -76,61 +76,61 @@
       <div><h1>LongTail Sentinel</h1><div class="sub">COINGECKO API × SOLANA · AI AGENT GOVERNANCE</div></div>
     </div>
     <div class="badges">
-      <span class="badge live">● devnet</span>
+      <span class="badge">● simulation</span>
       <span class="badge">Agent role: propose only</span>
       <span class="badge">Vault: program PDA</span>
     </div>
   </header>
 
   <div class="hero">
-    <h2>AI agent 会研究、会监控、会提议 —— <em>但碰不到你的钱。</em></h2>
-    <p>市场眼睛来自 CoinGecko 实时数据；资金闸门是链上确定性 governor。每一笔提议都要过白名单、日预算、冷却期和价格新鲜度检查，批准与拒绝都写进链上哈希链。</p>
+    <h2>An AI agent that researches, monitors and proposes — <em>but never touches your money.</em></h2>
+    <p>CoinGecko real-time data is the agent's eyes. A deterministic on-chain governor is the vault gate. Every proposal must pass a signer check, daily budget, cooldown and price-freshness rule. Approvals and rejections are both written to an on-chain hash chain.</p>
   </div>
 
   <div class="grid">
     <section class="panel">
-      <div class="ptitle">长尾市场 <span id="src">SAMPLE SNAPSHOT</span></div>
+      <div class="ptitle">Long-tail market <span id="src">SAMPLE SNAPSHOT</span></div>
       <div id="coins"></div>
     </section>
 
     <section class="panel">
-      <div class="ptitle">Agent 决策轨迹 <span id="counter">0 / 5 steps</span></div>
+      <div class="ptitle">Agent decision trail <span id="counter">0 / 5 steps</span></div>
       <div class="flow" id="flow">
-        <div class="step" data-i="0"><div class="num">1</div><div><div class="st">读取 CoinGecko 长尾行情</div><div class="sd">筛选市值排名 101–300、24h 波动 &lt;9%、有真实成交量的资产</div></div></div>
-        <div class="step" data-i="1"><div class="num">2</div><div><div class="st">生成提议 <span class="code">Propose</span></div><div class="sd">附上币种 ID、价格快照（USD×10⁶）、时间戳与金额，用 agent key 签名</div></div></div>
-        <div class="step" data-i="2"><div class="num">3</div><div><div class="st">链上 governor 独立裁决</div><div class="sd">白名单 · 日预算 · 冷却期 · 价格新鲜度 —— 全部确定性代码，无 LLM 参与</div></div></div>
-        <div class="step" data-i="3"><div class="num">4</div><div><div class="st">裁决写入哈希链</div><div class="sd">批准或拒绝都上链，前一笔哈希参与摘要，审计可验证未被篡改</div></div></div>
-        <div class="step" data-i="4"><div class="num">5</div><div><div class="st">仅批准项可执行 <span class="code">Execute</span></div><div class="sd">资金从 vault PDA 划出；agent 自始至终没有提款权限</div></div></div>
+        <div class="step" data-i="0"><div class="num">1</div><div><div class="st">Read CoinGecko long-tail market data</div><div class="sd">Filter assets ranked 101–300 by market cap, 24h move &lt;9%, with real trading volume</div></div></div>
+        <div class="step" data-i="1"><div class="num">2</div><div><div class="st">Create a <span class="code">Propose</span> request</div><div class="sd">Attach coin id, price snapshot (USD x 1e6), timestamp and amount, signed by the agent key</div></div></div>
+        <div class="step" data-i="2"><div class="num">3</div><div><div class="st">On-chain governor decides independently</div><div class="sd">Signer · daily budget · cooldown · price freshness — all deterministic code, no LLM in the loop</div></div></div>
+        <div class="step" data-i="3"><div class="num">4</div><div><div class="st">Verdict written to a hash chain</div><div class="sd">Approvals and rejections both go on-chain; the previous hash is included so tampering is verifiable</div></div></div>
+        <div class="step" data-i="4"><div class="num">5</div><div><div class="st">Only approved proposals can <span class="code">Execute</span></div><div class="sd">Funds move from the vault PDA. The agent has no withdrawal power at any point</div></div></div>
       </div>
-      <div class="verdict" id="verdict"><b>待命。</b> 点击下方按钮，看 agent 提议如何被链上裁决。</div>
+      <div class="verdict" id="verdict"><b>Standing by.</b> Click a button below to see an agent proposal get judged on-chain.</div>
     </section>
 
     <section class="panel">
-      <div class="ptitle">Governor 状态</div>
+      <div class="ptitle">Governor state</div>
       <div class="stats">
-        <div class="stat"><div class="sl">今日已用</div><div class="sv">0.005 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i></i></div></div>
-        <div class="stat"><div class="sl">日预算上限</div><div class="sv">0.02 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="stat"><div class="sl">Spent today</div><div class="sv">0.005 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i></i></div></div>
+        <div class="stat"><div class="sl">Daily budget</div><div class="sv">0.02 <small style="font-size:11px;color:var(--muted)">SOL</small></div><div class="bar"><i style="width:100%"></i></div></div>
       </div>
-      <div class="rule"><b>注册 agent 签名</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>币种白名单（长尾）</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>价格快照 ≤ 300s</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>执行冷却期 5 slots</b><span class="tag">ENFORCED</span></div>
-      <div class="rule"><b>资金保管</b><span class="tag">PROGRAM PDA</span></div>
+      <div class="rule"><b>Registered agent signer</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>Long-tail coin allowlist</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>Price snapshot age ≤ 300s</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>Execution cooldown 5 slots</b><span class="tag">ENFORCED</span></div>
+      <div class="rule"><b>Fund custody</b><span class="tag">PROGRAM PDA</span></div>
       <div class="hash" id="hash">chain_head · 0000000000000000000000000000000000000000000000000000000000000000</div>
     </section>
   </div>
 
   <div class="actions">
-    <button class="primary" id="run">▶ 运行一次 agent</button>
-    <button class="hostile" data-h="stale">篡改价格时间戳</button>
-    <button class="hostile" data-h="limit">打爆日预算</button>
-    <button class="hostile" data-h="signer">换一个签名者</button>
-    <button id="reset">↺ 重置</button>
+    <button class="primary" id="run">▶ Run the agent</button>
+    <button class="hostile" data-h="stale">Tamper with price timestamp</button>
+    <button class="hostile" data-h="limit">Blow the daily budget</button>
+    <button class="hostile" data-h="signer">Use an unknown signer</button>
+    <button id="reset">↺ Reset</button>
   </div>
 
   <footer>
-    演示数据说明：离线模式使用 CoinGecko 市场数据的样例快照，联网时 agent 会调用 CoinGecko <span class="code">/coins/markets</span> 实时接口。<br>
-    Chain rules are deterministic and live on Solana. CoinGecko is a decision input, never a trust anchor for fund movement. · Market data by CoinGecko · Long Tail Hackathon 2026 · AI Agents track
+    Demo data note: offline mode uses a labelled sample snapshot of CoinGecko market data. In live mode the agent calls the CoinGecko <span class="code">/coins/markets</span> REST endpoint.<br>
+    Chain rules are deterministic and live on Solana. CoinGecko is a decision input, never a trust anchor for fund movement. · Market data by CoinGecko · Long Tail Hackathon 2026 · AI Agents track · Simulation only: the on-chain program is compiled and unit-tested, not deployed to devnet.
   </footer>
 </div>
 
@@ -165,14 +165,13 @@ function reset(){
   timers.forEach(clearTimeout);timers=[];
   steps.forEach(s=>s.className='step');
   verdict.className='verdict';
-  verdict.innerHTML='<b>待命。</b> 点击下方按钮，看 agent 提议如何被链上裁决。';
+  verdict.innerHTML='<b>Standing by.</b> Click a button below to see an agent proposal get judged on-chain.';
   hashEl.textContent='chain_head · 0000000000000000000000000000000000000000000000000000000000000000';
   counter.textContent='0 / 5 steps';
 }
 function play(kind){
   reset();
-  const bad={stale:'价格快照过期 15 分钟 → 链上拒签',limit:'日预算已耗尽 → 链上拒签',signer:'陌生私钥签名 → 链上拒签'}[kind];
-  const failAt=kind==='signer'?2:(kind==='limit'?2:2);
+  const bad={stale:'Price snapshot is 15 minutes old → rejected on-chain',limit:'Daily budget exhausted → rejected on-chain',signer:'Unknown private key → rejected on-chain'}[kind];
   steps.forEach((s,i)=>{
     timers.push(setTimeout(()=>{
       s.classList.add('on');
@@ -187,9 +186,9 @@ function play(kind){
         hashEl.textContent='chain_head · '+h;
         if(kind){
           verdict.className='verdict rej';
-          verdict.innerHTML=`<b>${bad}。</b> Agent 依然提出了请求，但 governor 是独立代码：它不听 agent 的解释，只看规则。拒绝记录同样进入哈希链。`;
+          verdict.innerHTML=`<b>${bad}.</b> The agent still made its request, but the governor is independent code: it ignores the agent's explanation and only checks the rules. The rejection is written to the hash chain too.`;
         }else{
-          verdict.innerHTML=`<b>批准。</b> ${picked.s} 排名 #${picked.r}，价格 $${picked.p}，24h ${picked.c>0?'+':''}${picked.c}%。0.005 SOL 从 vault PDA 划出，agent 全程没有提款权限。`;
+          verdict.innerHTML=`<b>Approved.</b> ${picked.s} is ranked #${picked.r} at $${picked.p}, 24h ${picked.c>0?'+':''}${picked.c}%. 0.005 SOL moves out of the vault PDA; the agent never had withdrawal rights.`;
         }
       }
     },260*i+300));
